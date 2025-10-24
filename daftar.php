@@ -52,7 +52,6 @@
                 background-color: #f8f9fa;
                 font-weight: bold;
                 color: #333;
-                width: 30%;
             }
             td{
                 color: #666;
@@ -80,10 +79,31 @@
             <h1>Data Registrasi User</h1>
             
             <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
-                
+                <?php
+                    $namaDepan = $_POST['nama_depan'];
+                    $namaBelakang = $_POST['nama_belakang'];
+                    $umur = $_POST['umur'];
+                    $asalKota = $_POST['asal_kota'];
+
+                    if (!is_numeric($umur)) {
+                        echo '<div style="background-color:#f8d7da;color:#721c24;padding:15px;border:1px solid #f5c6cb;border-radius:5px;text-align:center;font-weight:bold;">Error: Umur harus berupa angka.</div>';
+                    } elseif ($umur < 10) {
+                        echo '<div style="background-color:#f8d7da;color:#721c24;padding:15px;border:1px solid #f5c6cb;border-radius:5px;text-align:center;font-weight:bold;">Error: Umur harus minimal 10 tahun.</div>';
+                    } else {
+                        echo '<div class="success-message">Registrasi Berhasil!</div>';
+                        $namaLengkap = $namaDepan . " " . $namaBelakang;
+
+                        echo "<h3>Daftar Data User (Nomor Genap, skip 4 & 8)</h3>";
+                        echo "<table border='1' width='100%' style='border-collapse:collapse;'>";
+                        echo "<tr><th>No</th><th>Nama Lengkap</th><th>Umur</th><th>Asal Kota</th></tr>";
+                        for ($i = 1; $i <= $umur; $i++) {
+                            if ($i % 2 == 0 && $i != 4 && $i != 8) {
+                                echo "<tr><td>$i</td><td>$namaLengkap</td><td>$umur</td><td>$asalKota</td></tr>";
+                            }
+                        }
+                        echo "</table>";
+                    }
+                ?>
                 <div class="back-button">
                     <a href="index.html">Kembali ke Form Registrasi</a>
                 </div>
